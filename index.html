@@ -1,98 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UV–Vis Spectroscopy | CERIUM ChemLab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CERIUM ChemLab is an open chemistry teaching laboratory with interactive lessons and virtual experiments.">
+<title>CERIUM ChemLab | Interactive Chemistry Laboratory</title>
 <style>
-:root{--bg:#f5f8fa;--paper:#fff;--ink:#162f3e;--muted:#607483;--line:#dce6eb;--accent:#087e83;--warm:#e7a346}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header{background:#102c36;color:white;padding:22px max(24px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}header strong{letter-spacing:2px;font-size:20px}header span{color:#b3d8d8;font-size:13px}main{max-width:1180px;margin:auto;padding:30px 24px 70px}h1{font-size:clamp(29px,4vw,46px);letter-spacing:-1.7px;line-height:1.15;margin:8px 0}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 10px}p{margin:6px 0 15px}.intro{color:var(--muted);max-width:750px}.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 3px 10px #17313c08}.small{color:var(--muted);font-size:13px}.control{margin:17px 0}label{font-weight:650;display:flex;justify-content:space-between;gap:8px}output{font-variant-numeric:tabular-nums;color:var(--accent)}input[type=range]{width:100%;accent-color:var(--accent);margin-top:8px}select,input[type=number]{padding:9px;border:1px solid #aec4ca;border-radius:7px;background:white;color:var(--ink);font:inherit;width:100%}button{background:var(--accent);font:inherit;color:white;border:0;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:650}button.secondary{background:#e4eef0;color:#18515a}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e7a346;outline-offset:3px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.metric{padding:12px;background:#eef5f5;border-radius:10px;min-width:0}.metric span{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:clamp(21px,3vw,30px);font-variant-numeric:tabular-nums}.instrument{background:#142f3a;border-radius:12px;padding:12px;color:#e4f1f4}.instrument canvas{width:100%;height:185px;display:block}.plot{width:100%;height:250px;display:block}.section{margin-top:24px}.experiment{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.formula{font-size:20px;font-weight:650;color:#126d75}.notice{padding:10px 13px;border-left:3px solid var(--accent);background:#edf6f6;color:#31535b;font-size:13px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}footer{margin-top:30px;color:var(--muted);font-size:13px}.tag{color:var(--accent);font-weight:700;font-size:13px;margin:0}.answer{min-height:43px}.question{border-top:1px solid var(--line);padding-top:15px;margin-top:14px}.status{font-size:13px;color:var(--muted)}@media(max-width:780px){.grid,.experiment{grid-template-columns:1fr}main{padding:20px 14px 45px}.panel{padding:16px}header{padding:16px}header span{display:none}.metrics{gap:5px}.metric{padding:9px}.metric strong{font-size:23px}}
+:root{--ink:#162f3e;--muted:#526b77;--teal:#087e83;--dark:#102c36;--paper:#fff;--bg:#f5f8fa;--line:#dce6eb;--warm:#e7a346}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--bg)}a{color:#076a70;text-underline-offset:3px}a:focus-visible{outline:3px solid var(--warm);outline-offset:4px}header{background:var(--dark);color:white}.top{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px}.brand{color:white;text-decoration:none;font-weight:800;letter-spacing:2px;font-size:22px}.brand span{color:#9ed5d6;font-size:13px;letter-spacing:1px}.top nav{display:flex;gap:22px;flex-wrap:wrap}.top nav a{color:#d8ecee;text-decoration:none;font-size:14px}.top nav a:hover{text-decoration:underline}main{max-width:1180px;margin:auto;padding:32px 24px 52px}.hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:40px;background:#e9f3f3;border:1px solid #d7e7e8;border-radius:20px;padding:36px 40px}.eyebrow{color:#086970;font-weight:750;text-transform:uppercase;letter-spacing:1.5px;font-size:12px;margin:0 0 12px}h1{font-size:clamp(32px,4.6vw,55px);line-height:1.08;letter-spacing:-2px;margin:0 0 18px;max-width:660px}p{margin:0 0 14px}.intro{max-width:578px;color:#3d5963;font-size:17px}.action{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:white;text-decoration:none;border-radius:9px;padding:12px 18px;font-weight:700;font-size:15px}.action:hover{background:#05636a}.secondary{background:#fff;color:#086970;border:1px solid #b5d2d5}.secondary:hover{background:#eaf5f5}.plot-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px 20px 12px}.plot-title{font-size:13px;font-weight:750;margin:0}.plot-wrap canvas{width:100%;height:180px;display:block}.plot-wrap figcaption{color:var(--muted);font-size:12px;margin-top:8px}.plot-wrap figure{margin:0}.section-title{margin:38px 0 14px}h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.6px;margin:0 0 5px}h3{font-size:20px;letter-spacing:-.4px;margin:0 0 9px}.sub{color:var(--muted);margin:0}.path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0;box-shadow:0 3px 12px #16313c08}.card .eyebrow{margin-bottom:9px}.card p{color:var(--muted)}.topics{margin:0 0 20px;padding-left:20px;display:grid;gap:6px;font-size:14px}.topics a{font-weight:600}.card .action{align-self:flex-start;margin-top:auto}.future{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.future article{border:1px solid var(--line);border-radius:12px;padding:19px;background:#fff}.future h3{font-size:17px;margin-bottom:5px}.future p{font-size:14px;color:var(--muted);margin:0}footer{max-width:1180px;margin:auto;padding:20px 24px 32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}@media(max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding:24px}.path-grid,.future{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column;gap:10px}main{padding:18px 14px 35px}.top nav{gap:16px}h1{letter-spacing:-1px}.card{padding:20px}footer{padding:18px 14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><strong>CERIUM <span> / CHEMLAB</span></strong><span>Virtual chemistry laboratory</span></header>
+<header><div class="top"><a href="./index.html" class="brand">CERIUM <span>/ CHEMLAB</span></a><nav aria-label="Main navigation"><a href="#uvvis">UV–Vis spectroscopy</a><a href="#planned">Future modules</a><a href="https://github.com/sakthivelgandhi/cerium-chemlab">GitHub</a></nav></div></header>
 <main>
-<p class="tag">Analytical techniques</p><h1>UV–Vis Spectroscopy</h1>
-<p class="intro">Explore how molecules absorb light, investigate the Beer–Lambert law, and determine an unknown concentration from a calibration curve.</p>
-<div class="grid">
-<section class="panel">
-<h2>Set up your experiment</h2>
-<label for="sample">Model absorber</label><select id="sample"><option value="0">Visible dye (blue absorption)</option><option value="1">Visible dye (green absorption)</option><option value="2">UV absorber</option></select>
-<div class="control"><label for="wavelength">Wavelength <output id="wv"></output></label><input id="wavelength" type="range" min="200" max="800" step="1" value="450"></div>
-<div class="control"><label for="concentration">Concentration <output id="cv"></output></label><input id="concentration" type="range" min="0" max="100" step="1" value="25"></div>
-<div class="control"><label for="path">Optical path length <output id="pv"></output></label><input id="path" type="range" min="0.1" max="2" step="0.1" value="1"></div>
-<div class="actions"><button id="peak">Set wavelength to λmax</button><button class="secondary" id="reset">Reset</button></div>
-<div class="notice">Ideal model: homogeneous dilute solution, monochromatic light, no scattering or instrument noise.</div>
-</section>
-<section class="panel">
-<h2>Virtual spectrophotometer</h2><div class="instrument"><canvas id="instrument" role="img" aria-label="Schematic light source, wavelength selector, sample cuvette and detector"></canvas></div>
-<div class="metrics"><div class="metric"><span>Absorbance (A)</span><strong id="abs"></strong></div><div class="metric"><span>Transmittance (%)</span><strong id="trans"></strong></div><div class="metric"><span>ε (L mol⁻¹ cm⁻¹)</span><strong id="eps"></strong></div></div>
-<h3>Absorption spectrum</h3><canvas id="spectrum" class="plot" role="img" aria-label="Simulated absorbance versus wavelength spectrum"></canvas>
-<p class="small" id="spectrumNote"></p>
-</section>
-</div>
-<div class="section experiment">
-<section class="panel">
-<h2>Build a calibration curve</h2><p class="small">Select a wavelength and path length, then measure five standards. Changing the sample, wavelength or path length clears existing measurements.</p>
-<div class="actions"><button id="standard">Measure next standard</button><button class="secondary" id="all">Measure all standards</button><button class="secondary" id="clear">Clear</button></div>
-<canvas id="calibration" class="plot" role="img" aria-label="Calibration curve showing absorbance versus concentration"></canvas><p class="status" id="fit"></p>
-<table><thead><tr><th>Standard (µM)</th><th>Absorbance</th></tr></thead><tbody id="standards"></tbody></table>
-<button class="secondary section" id="csv" disabled>Export standards (CSV)</button>
-</section>
-<section class="panel">
-<h2>Determine the unknown</h2><p class="small">After measuring at least two standards, generate an unknown sample and use the calibration slope and intercept to estimate its concentration.</p>
-<button id="unknown" disabled>Measure unknown sample</button>
-<div class="metrics"><div class="metric"><span>Unknown A</span><strong id="ua">—</strong></div></div>
-<label for="guess">Your concentration estimate (µM)</label><input id="guess" type="number" min="0" max="100" step="0.1" placeholder="Enter your answer" disabled><div class="actions"><button id="check" disabled>Check answer</button></div><p id="feedback" class="answer" aria-live="polite"></p>
-<h3>Beer–Lambert law</h3><p class="formula">A = εbc = −log₁₀(T)</p><p>ε: molar absorptivity (L mol⁻¹ cm⁻¹), b: path length (cm), c: concentration (mol L⁻¹), T: transmitted fraction (I/I₀).</p><p class="small">The calibration slope for concentration in µM is εb × 10⁻⁶. Use a blank/reference to set I₀ in a real spectrophotometer.</p>
-<div class="question"><h3>Think about it</h3><p>What happens to absorbance if concentration doubles? Why is λmax often selected for quantitative measurements?</p><details><summary>Show explanation</summary><p class="small">Under ideal conditions absorbance doubles. At λmax, molar absorptivity is largest, so the sensitivity to concentration is higher; small wavelength errors near a smooth peak also have less effect.</p></details></div>
-</section>
-</div>
-<footer>CERIUM ChemLab · UV–Vis virtual experiment. The spectra are illustrative Gaussian models, not measured chemical reference data. Real instruments can deviate from ideal Beer–Lambert behavior at high absorbance or concentration.</footer>
+<section class="hero" aria-labelledby="welcome"><div><p class="eyebrow">Open chemistry teaching laboratory</p><h1 id="welcome">Learn chemistry by experimenting.</h1><p class="intro">Explore scientific principles, change experimental parameters, interpret spectra and test your understanding — all in your browser.</p><a class="action" href="#uvvis">Explore UV–Vis spectroscopy →</a></div>
+<div class="plot-wrap"><figure><p class="plot-title">UV–Vis absorption spectrum</p><canvas id="preview" role="img" aria-label="Illustrative absorbance spectrum with a maximum at 450 nanometres."></canvas><figcaption>Illustrative model spectrum, not experimental data.</figcaption></figure></div></section>
+<section id="uvvis"><div class="section-title"><p class="eyebrow">Analytical techniques</p><h2>UV–Vis spectroscopy</h2><p class="sub">Start with the principles, then put them into practice.</p></div>
+<div class="path-grid">
+<article class="card"><p class="eyebrow">Learn the principles</p><h3>Fundamentals &amp; simulations</h3><p>Understand how light interacts with molecules and why absorption bands change.</p><ul class="topics"><li><a href="./uvvis-theory.html#transitions">Electronic transitions and photon energy</a></li><li><a href="./uvvis-theory.html#conjugation">Effect of molecular conjugation</a></li><li><a href="./uvvis-theory.html#shifts">Spectral wavelength and intensity shifts</a></li><li><a href="./uvvis-theory.html#quiz">Check your understanding</a></li></ul><a class="action" href="./uvvis-theory.html">Open theory module →</a></article>
+<article class="card"><p class="eyebrow">Apply the principles</p><h3>Virtual spectrophotometer</h3><p>Investigate the Beer–Lambert law and perform a quantitative analysis in a simulated laboratory.</p><ul class="topics"><li><a href="./uvvis-experiment.html#spectrometer">Adjust wavelength, concentration and path length</a></li><li><a href="./uvvis-experiment.html#calibration-section">Measure standards and fit a calibration curve</a></li><li><a href="./uvvis-experiment.html#unknown-section">Determine an unknown concentration</a></li><li><a href="./uvvis-experiment.html#calibration-section">Export calibration data as CSV</a></li></ul><a class="action" href="./uvvis-experiment.html">Open virtual experiment →</a></article>
+</div></section>
+<section id="planned"><div class="section-title"><h2>Future teaching modules</h2><p class="sub">Planned topics — not yet available.</p></div><div class="future"><article><h3>FTIR spectroscopy</h3><p>Molecular vibrations and functional groups.</p></article><article><h3>Fluorescence spectroscopy</h3><p>Excitation, emission and Stokes shift.</p></article><article><h3>Raman spectroscopy</h3><p>Scattering and vibrational fingerprints.</p></article></div></section>
 </main>
+<footer><span>CERIUM ChemLab · Chemistry teaching tools by Dr. Sakthivel Gandhi</span><a href="https://github.com/sakthivelgandhi/cerium-chemlab">View source on GitHub</a></footer>
 <script>
-const $=id=>document.getElementById(id);
-const models=[{max:450,eps:18000,width:34},{max:530,eps:24000,width:43},{max:280,eps:13000,width:25}];
-const concentrations=[10,20,30,40,50];let standards=[],secret=null,signature='';
-const absorptivity=(m,w)=>m.eps*Math.exp(-0.5*((w-m.max)/m.width)**2);
-const absorbance=(m,w,c,b)=>absorptivity(m,w)*c*1e-6*b;
-const transmittance=a=>100*10**(-a);
-function state(){return {m:models[+$('sample').value],w:+$('wavelength').value,c:+$('concentration').value,b:+$('path').value}}
-function waveColor(w){if(w<380||w>780)return '#a3a7b8';let h= w<450?270-(w-380)*1.1:w<500?193-(w-450)*1.1:w<570?138-(w-500)*1.2:w<620?54-(w-570)*.9:9-(w-620)*.055;return 'hsl('+h+' 90% 60%)'}
-function setup(id){let cv=$(id),r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);let ctx=cv.getContext('2d');ctx.scale(d,d);return {ctx,W:r.width,H:r.height}}
-function txt(ctx,s,x,y,color='#607483',size=12,align='left'){ctx.fillStyle=color;ctx.font=size+'px system-ui';ctx.textAlign=align;ctx.fillText(s,x,y)}
-function instrument(s,a){const {ctx,W,H}=setup('instrument');let y=H*.49;const points=[.10,.34,.58,.86].map(t=>W*t),[source,mono,cuv,det]=points;
-ctx.lineWidth=4;ctx.strokeStyle='#f9df9a';ctx.beginPath();ctx.moveTo(source,y);ctx.lineTo(mono,y);ctx.stroke();
-ctx.strokeStyle=waveColor(s.w);ctx.beginPath();ctx.moveTo(mono,y);ctx.lineTo(cuv,y);ctx.stroke();
-ctx.globalAlpha=Math.max(.08,10**(-a));ctx.beginPath();ctx.moveTo(cuv,y);ctx.lineTo(det,y);ctx.stroke();ctx.globalAlpha=1;
-ctx.fillStyle='#f9df9a';ctx.beginPath();ctx.arc(source,y,13,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#264e60';ctx.fillRect(mono-14,y-24,28,48);ctx.strokeStyle='#b2c5c8';ctx.lineWidth=1;ctx.strokeRect(mono-14,y-24,28,48);
-ctx.fillStyle='#83d9e2';ctx.globalAlpha=.14;ctx.fillRect(cuv-17,y-38,34,75);ctx.globalAlpha=1;ctx.strokeStyle='#c2e7ec';ctx.strokeRect(cuv-17,y-38,34,75);ctx.fillStyle='#7cb6bf';ctx.globalAlpha=.12+.55*s.c/100;ctx.fillRect(cuv-15,y-22,30,57);ctx.globalAlpha=1;
-ctx.fillStyle='#426479';ctx.fillRect(det-11,y-24,22,48);ctx.fillStyle='#d0f0e7';ctx.fillRect(det-5,y-12,10,24);
-['Light source','Selector','Cuvette','Detector'].forEach((v,i)=>txt(ctx,v,points[i],H-21,'#cce3e6',10,'center'));txt(ctx,s.w+' nm',mono,y-36,'#cce3e6',11,'center');txt(ctx,'I₀',W*.45,y-12,'#e6f0f1',12,'center');txt(ctx,'I',W*.73,y-12,'#e6f0f1',12,'center')}
-function axes(id,xmin,xmax,ymax,xlabel){let {ctx,W,H}=setup(id),L=48,R=W-15,T=12,B=H-43;let X=x=>L+(x-xmin)/(xmax-xmin)*(R-L),Y=y=>B-y/ymax*(B-T);
-ctx.lineWidth=1;for(let i=0;i<=4;i++){let val=ymax*i/4,y=Y(val);ctx.strokeStyle='#dce6eb';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();txt(ctx,val.toFixed(ymax<.02?3:2),L-6,y+4,'#607483',10,'right')}
-for(let i=0;i<=5;i++){let value=xmin+(xmax-xmin)*i/5;txt(ctx,Math.round(value),X(value),B+16,'#607483',10,'center')}
-txt(ctx,xlabel,(L+R)/2,H-8,'#465e68',12,'center');ctx.save();ctx.translate(12,(T+B)/2);ctx.rotate(-Math.PI/2);txt(ctx,'Absorbance',0,0,'#465e68',11,'center');ctx.restore();return {ctx,X,Y,L,R,T,B}}
-function spectrum(s){let a=absorbance(s.m,s.w,s.c,s.b),top=Math.max(.2,s.m.eps*s.c*1e-6*s.b*1.1),{ctx,X,Y,T,B}=axes('spectrum',200,800,top,'Wavelength (nm)');ctx.strokeStyle='#087e83';ctx.lineWidth=2.5;ctx.beginPath();for(let w=200;w<=800;w+=2){let x=X(w),y=Y(absorbance(s.m,w,s.c,s.b));if(w===200)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();ctx.strokeStyle='#e7a346';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(s.w),T);ctx.lineTo(X(s.w),B);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#e7a346';ctx.beginPath();ctx.arc(X(s.w),Y(a),5,0,Math.PI*2);ctx.fill()}
-function regression(){if(standards.length<2)return null;let n=standards.length,sx=0,sy=0,sxx=0,sxy=0;for(const {c,a} of standards){sx+=c;sy+=a;sxx+=c*c;sxy+=c*a}let slope=(n*sxy-sx*sy)/(n*sxx-sx*sx),intercept=(sy-slope*sx)/n;return {slope,intercept}}
-function calibration(){let s=state(),f=regression(),max=Math.max(.05,absorbance(s.m,s.w,50,s.b)*1.1),{ctx,X,Y}=axes('calibration',0,50,max,'Concentration (µM)');
-if(f){ctx.strokeStyle='#087e83';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(0),Y(f.intercept));ctx.lineTo(X(50),Y(f.slope*50+f.intercept));ctx.stroke()}
-for(const {c,a} of standards){ctx.fillStyle='#e7a346';ctx.beginPath();ctx.arc(X(c),Y(a),5,0,Math.PI*2);ctx.fill()}
-$('standards').innerHTML=standards.map(({c,a})=>'<tr><td>'+c+'</td><td>'+a.toFixed(5)+'</td></tr>').join('');
-$('fit').textContent=f?'A = '+f.slope.toExponential(3)+' × c + '+f.intercept.toExponential(2)+' (ideal model)': 'Measure at least two standards to fit a line.';
-$('standard').disabled=standards.length===5;$('all').disabled=standards.length===5;$('csv').disabled=!standards.length;$('unknown').disabled=!f||f.slope<1e-7}
-function clearUnknown(){secret=null;$('ua').textContent='—';$('guess').value='';$('guess').disabled=true;$('check').disabled=true;$('feedback').textContent=''}
-function clearStandards(){standards=[];clearUnknown();calibration()}
-function update(){let s=state(),sig=[s.m.max,s.w,s.b].join('/');if(sig!==signature){signature=sig;clearStandards()}let a=absorbance(s.m,s.w,s.c,s.b);$('wv').textContent=s.w+' nm';$('cv').textContent=s.c+' µM';$('pv').textContent=s.b.toFixed(1)+' cm';$('abs').textContent=a.toFixed(3);$('trans').textContent=transmittance(a).toFixed(2);$('eps').textContent=Math.round(absorptivity(s.m,s.w)).toLocaleString();$('spectrumNote').textContent='Model λmax: '+s.m.max+' nm. Selected wavelength: '+s.w+' nm.'+(a>2?' High absorbance: real measurements may become unreliable.':'');instrument(s,a);spectrum(s);calibration()}
-for(let id of ['sample','wavelength','concentration','path'])$(id).addEventListener('input',update);
-$('peak').onclick=()=>{$('wavelength').value=state().m.max;update()};
-$('reset').onclick=()=>{$('sample').value=0;$('wavelength').value=450;$('concentration').value=25;$('path').value=1;clearStandards();update()};
-function addStandard(){let s=state();if(standards.length<5){let c=concentrations[standards.length];standards.push({c,a:absorbance(s.m,s.w,c,s.b)})}}
-$('standard').onclick=()=>{addStandard();calibration()};$('all').onclick=()=>{while(standards.length<5)addStandard();calibration()};$('clear').onclick=clearStandards;
-$('unknown').onclick=()=>{let s=state();secret=12+Math.floor(Math.random()*37);$('ua').textContent=absorbance(s.m,s.w,secret,s.b).toPrecision(5);$('guess').disabled=false;$('check').disabled=false;$('guess').value='';$('feedback').textContent='Estimate using the fitted slope and intercept.'};
-$('check').onclick=()=>{if(secret===null||$('guess').value==='')return;let val=+$('guess').value;$('feedback').textContent=Math.abs(val-secret)<=.5?'Correct! Unknown concentration: '+secret+' µM.':'Not quite. Use c = (A − intercept) / slope and try again.'};
-$('csv').onclick=()=>{let s=state(),data='concentration_uM,absorbance,wavelength_nm,path_length_cm\n'+standards.map(({c,a})=>[c,a,s.w,s.b].join(',')).join('\n'),url=URL.createObjectURL(new Blob([data],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='cerium_uvvis_calibration.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-window.addEventListener('resize',update);update();
+const canvas=document.getElementById('preview');
+function draw(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=r.width*d;canvas.height=r.height*d;const c=canvas.getContext('2d');c.scale(d,d);const w=r.width,h=r.height,L=36,R=w-12,T=21,B=h-38;const X=n=>L+(n-200)/600*(R-L),Y=n=>B-n*(B-T);c.font='11px system-ui';c.textAlign='right';c.fillStyle='#526b77';c.strokeStyle='#dce6eb';for(let i=0;i<=3;i++){const y=Y(i/3);c.beginPath();c.moveTo(L,y);c.lineTo(R,y);c.stroke();c.fillText((i/3).toFixed(1),L-6,y+4)}c.textAlign='center';for(let n=200;n<=800;n+=150)c.fillText(n,X(n),B+15);c.fillText('Wavelength (nm)',(L+R)/2,h-3);c.fillText('Absorbance',L+30,11);c.lineWidth=2.5;c.strokeStyle='#087e83';c.beginPath();for(let n=200;n<=800;n+=2){let y=Y(Math.exp(-.5*((n-450)/46)**2)*.9);if(n===200)c.moveTo(X(n),y);else c.lineTo(X(n),y)}c.stroke();c.fillStyle='#b66c0b';c.beginPath();c.arc(X(450),Y(.9),4,0,Math.PI*2);c.fill();c.fillText('λmax = 450 nm',X(450),Y(.9)-10)}
+draw();window.addEventListener('resize',draw);
 </script>
-</body>
-</html>
+</body></html>
